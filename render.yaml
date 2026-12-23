@@ -1,0 +1,28 @@
+# Render (https://render.com) reads this file and sets up the live site.
+# One free web service runs the API and also serves the built website.
+services:
+  - type: web
+    name: aissms-tnp
+    runtime: node
+    plan: free
+    region: singapore # the closest Render region to Pune
+    # --include=dev is needed because Vite is a development dependency
+    buildCommand: npm ci --include=dev --prefix client && npm run build --prefix client && npm ci --prefix server
+    startCommand: npm start --prefix server
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "3"
+      - key: JWT_SECRET
+        generateValue: true
+      # Render asks for these three. Never write them in this file.
+      - key: MONGO_URI
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false

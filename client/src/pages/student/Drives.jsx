@@ -1,7 +1,7 @@
 import { CircleCheck, CircleX } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { StatusBadge } from '../../components/Badges';
+import { SampleTag, StatusBadge } from '../../components/Badges';
 import Button from '../../components/Button';
 import { AsyncContent, EmptyState } from '../../components/Feedback';
 import PageHeader from '../../components/PageHeader';
@@ -41,7 +41,7 @@ export default function StudentDrives() {
                 {visible.map((drive) => (
                   <li key={drive._id} className="grid gap-4 p-5 md:grid-cols-[1.6fr_1fr_auto] md:items-center">
                     <div>
-                      <h2 className="text-xl"><Link to={`/student/drives/${drive._id}`} className="hover:underline">{drive.title}</Link></h2>
+                      <h2 className="text-xl"><Link to={`/student/drives/${drive._id}`} className="hover:underline">{drive.title}</Link><SampleTag show={drive.isDemo} /></h2>
                       <p>{drive.company?.name}, {drive.location}</p>
                       <p className="mt-2 flex items-start gap-2 text-sm">
                         {drive.eligible ? (

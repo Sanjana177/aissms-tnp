@@ -282,6 +282,38 @@ test('admin edits, deactivates and deletes a student', async () => {
   assert.equal((await call('DELETE', `/companies/${ids.company}`, { as: 'admin' })).status, 200);
 });
 
+test('sample data: admin only, keeps real records, blocked once real drives exist', async () => {
+  const real = (await call('POST', '/auth/register', { body: studentData(9) })).data.user._id;
+  assert.equal((await call('POST', '/sample-data', { as: 'tpo' })).status, 403);
+  assert.equal((await call('GET', '/sample-data')).status, 401);
+
+  const loaded = await call('POST', '/sample-data', { as: 'admin' });
+  assert.equal(loaded.status, 201);
+  assert.ok(loaded.data.count.students > 80 && loaded.data.count.drives > 15);
+  const again = await call('POST', '/sample-data', { as: 'admin' });
+  assert.deepEqual(again.data.count, loaded.data.count);
+
+  const home = (await call('GET', '/public/home')).data;
+  assert.equal(home.hasSampleData, true);
+  assert.equal(home.hasDemoLogins, false);
+  // Nobody can log in with the public demo password
+  for (const email of ['admin@aissms.demo', 'student@aissms.demo']) {
+    assert.equal((await call('POST', '/auth/login', { body: { email, password: 'Demo@123' } })).status, 401);
+  }
+  const sample = await User.findOne({ role: 'student', isDemo: true });
+  const login = { email: sample.email, password: 'Demo@123' };
+  assert.equal((await call('POST', '/auth/login', { body: login })).status, 401);
+
+  const removed = await call('DELETE', '/sample-data', { as: 'admin' });
+  assert.equal(removed.data.loaded, false);
+  assert.equal((await call('GET', `/students/${real}`, { as: 'admin' })).status, 200);
+  assert.equal((await call('GET', '/auth/me', { as: 'admin' })).status, 200);
+
+  const company = await call('POST', '/companies', { as: 'admin', body: { name: 'Real Co', industry: 'IT', location: 'Pune' } });
+  await call('POST', '/drives', { as: 'admin', body: driveData({ company: company.data.company._id }) });
+  assert.equal((await call('POST', '/sample-data', { as: 'admin' })).status, 409);
+});
+
 test('unknown addresses, bad ids and broken JSON give clear errors', async () => {
   assert.equal((await call('GET', '/nothing')).status, 404);
   assert.equal((await call('GET', '/students/123', { as: 'admin' })).status, 400);

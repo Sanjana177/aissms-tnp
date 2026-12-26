@@ -140,3 +140,11 @@ Fields: `name`, `industry`, `location` (required), `website`, `description`, `hr
 | GET | `/stats/overview` | admin, tpo | Overview page |
 | GET | `/stats/placements?graduationYear=` | admin, tpo | Report with selected students |
 | GET | `/stats/student` | student | Student overview counts |
+
+## Sample data
+
+| Method | Address | Role | Purpose |
+|---|---|---|---|
+| GET | `/sample-data` | admin | How many sample records there are, and whether more can be loaded |
+| POST | `/sample-data` | admin | Replace the sample records with a fresh set. `409` if real drives exist |
+| DELETE | `/sample-data` | admin | Remove all sample records |

@@ -11,6 +11,7 @@ import authRoutes from './routes/authRoutes.js';
 import companyRoutes from './routes/companyRoutes.js';
 import driveRoutes from './routes/driveRoutes.js';
 import publicRoutes from './routes/publicRoutes.js';
+import sampleDataRoutes from './routes/sampleDataRoutes.js';
 import statsRoutes from './routes/statsRoutes.js';
 import studentRoutes from './routes/studentRoutes.js';
 import tpoRoutes from './routes/tpoRoutes.js';
@@ -32,6 +33,7 @@ app.use('/api/drives', driveRoutes);
 app.use('/api/applications', applicationRoutes);
 app.use('/api/announcements', announcementRoutes);
 app.use('/api/stats', statsRoutes);
+app.use('/api/sample-data', sampleDataRoutes);
 
 // On the live site, one server gives out both the API and the built website
 // (client/dist). In development the folder is not used: Vite serves the pages.

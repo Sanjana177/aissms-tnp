@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { DemoTag, StatusBadge } from '../../components/Badges';
+import { SampleTag, StatusBadge } from '../../components/Badges';
 import DataTable, { Pagination } from '../../components/DataTable';
 import { AsyncContent, EmptyState } from '../../components/Feedback';
 import PageHeader from '../../components/PageHeader';
@@ -53,7 +53,7 @@ export default function Applications() {
       cell: ({ student, isDemo }) => (
         <>
           <span className="font-semibold text-navy-900">{student.name}</span>
-          <DemoTag show={isDemo} />
+          <SampleTag show={isDemo} />
           <span className="block text-sm text-slate-600">{student.profile.prn}, {student.profile.department}</span>
           {student.profile.resumeUrl && <a href={student.profile.resumeUrl} target="_blank" rel="noreferrer" className="link text-sm">Resume</a>}
         </>

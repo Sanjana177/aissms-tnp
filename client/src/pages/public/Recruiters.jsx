@@ -1,4 +1,5 @@
 import { ExternalLink } from 'lucide-react';
+import { SampleTag } from '../../components/Badges';
 import { AsyncContent, EmptyState } from '../../components/Feedback';
 import PageHeader from '../../components/PageHeader';
 import useFetch from '../../hooks/useFetch';
@@ -20,7 +21,7 @@ export default function Recruiters() {
               {items.map((company) => (
                 <li key={company._id} className="grid gap-x-8 gap-y-2 py-6 md:grid-cols-[1fr_1.6fr_auto]">
                   <div>
-                    <h2 className="text-xl">{company.name}</h2>
+                    <h2 className="text-xl">{company.name}<SampleTag show={company.isDemo} /></h2>
                     <p className="text-slate-600">{company.industry}, {company.location}</p>
                   </div>
                   <div>

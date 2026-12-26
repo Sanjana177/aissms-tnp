@@ -10,6 +10,7 @@ import useFetch from '../../hooks/useFetch';
 import { statsApi } from '../../services/api';
 import { APPLICATION_STATUSES } from '../../utils/constants';
 import { formatDate, formatPackage, timeLeft } from '../../utils/format';
+import SampleDataPanel from './SampleDataPanel';
 
 export default function StaffOverview() {
   const { user } = useAuth();
@@ -84,6 +85,7 @@ export default function StaffOverview() {
           </div>
         )}
       </AsyncContent>
+      {isAdmin && <SampleDataPanel onChanged={overview.reload} />}
     </>
   );
 }

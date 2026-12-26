@@ -38,8 +38,8 @@ export default function Login() {
       <p className="mt-5">New student? <Link to="/register" className="link">Create an account</Link></p>
       <p className="mt-1 text-slate-600">Forgot your password? Ask the TnP cell to reset it.</p>
 
-      {/* Only shown while the seed script's demo accounts are in the database */}
-      {home.data?.hasDemoData && (
+      {/* Only shown on your own computer, after "npm run seed" */}
+      {home.data?.hasDemoLogins && (
         <section className="mt-8 rounded-lg border border-dashed border-navy-300 p-4">
           <h2 className="text-lg">Demo accounts</h2>
           <p className="mt-1 text-sm">Choose one to fill in the form. The password is Demo@123.</p>

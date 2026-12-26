@@ -1,6 +1,6 @@
 import { ExternalLink, Pencil, Plus, Trash2 } from 'lucide-react';
 import { useState } from 'react';
-import { DemoTag } from '../../components/Badges';
+import { SampleTag } from '../../components/Badges';
 import Button from '../../components/Button';
 import DataTable from '../../components/DataTable';
 import { AsyncContent, EmptyState } from '../../components/Feedback';
@@ -73,7 +73,7 @@ export default function Companies() {
       cell: (company) => (
         <>
           <span className="font-semibold text-navy-900">{company.name}</span>
-          <DemoTag show={company.isDemo} />
+          <SampleTag show={company.isDemo} />
           {company.website && (
             <a href={company.website} target="_blank" rel="noreferrer" className="flex w-fit items-center gap-1 text-sm text-slate-600 hover:underline">
               Website <ExternalLink className="size-3" aria-hidden="true" />

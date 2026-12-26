@@ -23,12 +23,12 @@ export function StatusBadge({ status }) {
   );
 }
 
-// Marks records that came from the seed script
-export function DemoTag({ show }) {
+// Marks invented records
+export function SampleTag({ show }) {
   if (!show) return null;
   return (
     <span className="ml-2 inline-block rounded border border-dashed border-slate-400 px-1.5 align-middle text-xs font-normal text-slate-600">
-      Demo
+      Sample
     </span>
   );
 }

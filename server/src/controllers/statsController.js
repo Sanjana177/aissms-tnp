@@ -1,3 +1,4 @@
+import { env } from '../config/env.js';
 import Announcement from '../models/Announcement.js';
 import Application from '../models/Application.js';
 import Company from '../models/Company.js';
@@ -60,19 +61,27 @@ export async function studentOverview(req, res) {
 // ---- Public website. No names, PRNs or contact details leave these. ----
 
 export async function publicHome(req, res) {
-  const [{ summary }, companies, drives, announcements, demo] = await Promise.all([
+  const [{ summary }, companies, drives, announcements, sample, demoLogin] = await Promise.all([
     getPlacementStats(),
     Company.countDocuments(),
     Drive.find(openDrives())
-      .select('title company packageLpa deadline jobType location')
+      .select('title company packageLpa deadline jobType location isDemo')
       .populate('company', 'name')
       .sort({ deadline: 1 })
       .limit(6)
       .lean(),
     Announcement.find({ audience: 'everyone' }).select('title message createdAt').sort({ createdAt: -1 }).limit(3),
     User.exists({ isDemo: true }),
+    User.exists({ isDemo: true, role: 'admin' }),
   ]);
-  res.json({ summary: { ...summary, companies }, drives, announcements, hasDemoData: Boolean(demo) });
+  res.json({
+    summary: { ...summary, companies },
+    drives,
+    announcements,
+    hasSampleData: Boolean(sample),
+    // The login page offers the demo accounts only on your own computer
+    hasDemoLogins: Boolean(demoLogin) && !env.isProduction,
+  });
 }
 
 export async function publicStats(req, res) {
@@ -82,7 +91,7 @@ export async function publicStats(req, res) {
 
 export async function publicCompanies(req, res) {
   const [companies, drives] = await Promise.all([
-    Company.find().select('name industry location website description').sort({ name: 1 }).lean(),
+    Company.find().select('name industry location website description isDemo').sort({ name: 1 }).lean(),
     Drive.aggregate([
       { $group: { _id: '$company', drives: { $sum: 1 }, highestLpa: { $max: '$packageLpa' } } },
     ]),

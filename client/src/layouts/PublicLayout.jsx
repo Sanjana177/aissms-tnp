@@ -38,9 +38,9 @@ export default function PublicLayout() {
   return (
     <div className="flex min-h-dvh flex-col">
       <a href="#main" className="sr-only focus:not-sr-only focus:p-3">Skip to content</a>
-      {home.data?.hasDemoData && (
-        <p className="bg-navy-900 px-4 py-2 text-center text-sm text-white">
-          Demo version: the students, companies, packages and figures shown here are samples.
+      {home.data?.hasSampleData && (
+        <p className="bg-amber-100 px-4 py-2 text-center text-sm font-semibold text-amber-950">
+          Sample data: the students, companies, drives and figures here are invented. They are not official placement results.
         </p>
       )}
 

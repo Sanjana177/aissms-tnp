@@ -26,7 +26,7 @@ Use two terminals.
 cd server
 npm install
 cp .env.example .env      # Windows Command Prompt: copy .env.example .env
-npm run seed              # adds the demo data
+npm run seed              # adds the sample data
 npm run dev               # http://localhost:5050
 ```
 
@@ -51,15 +51,26 @@ Open <http://localhost:5173>.
 | TPO | tpo@aissms.demo | Demo@123 |
 | Student | student@aissms.demo | Demo@123 |
 
-The other 13 demo students use the same password. Their emails are on the Admin's Students page.
+These logins exist only on your own computer. A live site never gets them.
 
-## 4. Demo data
+## 4. Sample data
 
-`npm run seed` adds 14 students, 5 invented companies, 6 drives, 17 applications and
-5 announcements. Dates are set relative to today, so run it again if the open drives have expired.
+`npm run seed` adds about 107 students, 14 companies, 20 drives, their applications and
+6 announcements. **All of it is invented.** Department sizes, typical packages and the kinds of
+recruiters follow the general pattern of the college's published information, but no real
+student, company or placement result is used. The lists are in `server/src/sampleData/lists.js`.
 
-Every demo record has `isDemo: true` in MongoDB. Staff see a "Demo" tag beside it, and the
-website shows a demo notice while demo accounts exist. Both disappear with the demo data.
+Dates are set relative to today, so run it again if the open drives have expired. Every sample
+record has `isDemo: true` in MongoDB and a "Sample" tag, and the public website shows a notice.
+
+### On the live site, for a presentation
+
+Log in as Admin. At the bottom of the **Overview** page, choose **Load sample data**, and
+**Remove sample data** afterwards. Your own accounts and records stay.
+
+- Nobody can log in as a sample student. To show the student side, open **Students**, edit a
+  sample student and set a password. To show the TPO side, add a TPO account.
+- Loading is blocked once the portal has a real placement drive.
 
 ### Switching to real data
 
@@ -71,9 +82,9 @@ npm run seed:clear
 
 Then log in as that admin, add TPO accounts and companies, and let students register.
 
-- `seed` and `seed:clear` delete only demo records, plus any application by a demo student or
-  to a demo drive. Records that you add yourself stay.
-- **Add real records as new ones.** A demo record that you edit is still a demo record and is
+- `seed` and `seed:clear` delete only sample records, plus any application by a sample student or
+  to a sample drive. Records that you add yourself stay.
+- **Add real records as new ones.** A sample record that you edit is still a sample and is
   deleted by `seed:clear`.
 - `create-admin` also resets the password of an existing admin.
 
@@ -132,6 +143,7 @@ aissms-tnp/
 │   ├── controllers/   what each endpoint does
 │   ├── routes/        which address runs which controller
 │   ├── utils/         eligibility and placement statistics
+│   ├── sampleData/    invented records, and the code that adds and removes them
 │   ├── seed.js
 │   ├── createAdmin.js
 │   └── server.js
@@ -164,7 +176,7 @@ The tests use a separate database, `aissms_tnp_test`, which they empty first. Se
    - `ADMIN_EMAIL` and `ADMIN_PASSWORD` (10 or more characters): the first admin account
 3. Open the address that Render shows and log in as that admin.
 
-The live site starts empty: one admin, and no demo accounts, companies or students. The seed
+The live site starts empty, with one admin. To fill it for a presentation, see section 4. The seed
 script refuses to run in production, because everyone can read the demo password. After the
 first start, you can delete `ADMIN_PASSWORD` in Render. The account stays.
 

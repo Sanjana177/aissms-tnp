@@ -102,6 +102,7 @@ export default function Home() {
               </div>
             ))}
           </dl>
+          {home.data.hasSampleData && <p className="mt-6 text-sm text-slate-600">Sample figures, not official placement results.</p>}
         </section>
       )}
 

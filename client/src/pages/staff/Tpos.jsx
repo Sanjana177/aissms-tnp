@@ -1,6 +1,6 @@
 import { Pencil, Plus, Trash2 } from 'lucide-react';
 import { useState } from 'react';
-import { DemoTag, StatusBadge } from '../../components/Badges';
+import { SampleTag, StatusBadge } from '../../components/Badges';
 import Button from '../../components/Button';
 import DataTable from '../../components/DataTable';
 import { AsyncContent, EmptyState } from '../../components/Feedback';
@@ -69,7 +69,7 @@ export default function Tpos() {
       cell: (tpo) => (
         <>
           <span className="font-semibold text-navy-900">{tpo.name}</span>
-          <DemoTag show={tpo.isDemo} />
+          <SampleTag show={tpo.isDemo} />
         </>
       ),
     },

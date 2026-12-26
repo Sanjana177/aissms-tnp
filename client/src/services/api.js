@@ -92,6 +92,12 @@ export const announcementApi = {
   remove: (id) => http.delete(`/announcements/${id}`),
 };
 
+export const sampleDataApi = {
+  status: () => http.get('/sample-data'),
+  load: () => http.post('/sample-data', null, { timeout: 90000 }),
+  remove: () => http.delete('/sample-data', { timeout: 90000 }),
+};
+
 export const statsApi = {
   overview: () => http.get('/stats/overview'),
   placements: (params) => http.get('/stats/placements', { params }),

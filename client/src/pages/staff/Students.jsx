@@ -1,7 +1,7 @@
 import { Eye, Pencil, Plus, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import AcademicFields, { formToProfile, profileToForm } from '../../components/AcademicFields';
-import { DemoTag, StatusBadge } from '../../components/Badges';
+import { SampleTag, StatusBadge } from '../../components/Badges';
 import Button from '../../components/Button';
 import DataTable, { Pagination } from '../../components/DataTable';
 import { AsyncContent, EmptyState } from '../../components/Feedback';
@@ -90,7 +90,7 @@ function StudentDetails({ id, onClose }) {
           ];
           return (
             <>
-              <h3 className="text-2xl">{student.name}<DemoTag show={student.isDemo} /></h3>
+              <h3 className="text-2xl">{student.name}<SampleTag show={student.isDemo} /></h3>
               <dl className="mt-4 grid gap-x-8 gap-y-3 sm:grid-cols-2">
                 {rows.map(([label, value]) => (
                   <div key={label}>
@@ -150,7 +150,7 @@ export default function Students() {
       cell: (student) => (
         <>
           <span className="font-semibold text-navy-900">{student.name}</span>
-          <DemoTag show={student.isDemo} />
+          <SampleTag show={student.isDemo} />
           <span className="block text-sm text-slate-600">{student.profile.prn}</span>
           <span className="block text-sm break-all text-slate-600 lg:break-normal">{student.email}</span>
         </>

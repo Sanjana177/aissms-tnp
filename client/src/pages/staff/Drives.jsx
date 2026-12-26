@@ -1,7 +1,7 @@
 import { Lock, LockOpen, Pencil, Plus, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { DemoTag, StatusBadge } from '../../components/Badges';
+import { SampleTag, StatusBadge } from '../../components/Badges';
 import Button from '../../components/Button';
 import DataTable from '../../components/DataTable';
 import { AsyncContent, EmptyState } from '../../components/Feedback';
@@ -54,7 +54,7 @@ export default function Drives() {
       cell: (drive) => (
         <>
           <span className="font-semibold text-navy-900">{drive.title}</span>
-          <DemoTag show={drive.isDemo} />
+          <SampleTag show={drive.isDemo} />
           <span className="block text-sm text-slate-600">{drive.company?.name}, {drive.location}</span>
         </>
       ),

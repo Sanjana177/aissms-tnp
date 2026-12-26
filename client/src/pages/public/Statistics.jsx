@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useOutletContext } from 'react-router-dom';
 import { AsyncContent } from '../../components/Feedback';
 import PageHeader from '../../components/PageHeader';
 import { CompanyOffersTable, DepartmentTable, YearFilter } from '../../components/PlacementTables';
@@ -7,12 +8,13 @@ import { publicApi } from '../../services/api';
 import { formatPackage } from '../../utils/format';
 
 export default function Statistics() {
+  const home = useOutletContext();
   const [year, setYear] = useState('');
   const stats = useFetch(() => publicApi.stats({ graduationYear: year }), [year]);
 
   return (
     <div className="container-page py-12">
-      <PageHeader title="Placement statistics" description="Counted from the selections recorded in this portal.">
+      <PageHeader title="Placement statistics" description={home.data?.hasSampleData ? 'Sample figures, not official placement results.' : 'Counted from the selections recorded in this portal.'}>
         <YearFilter years={stats.data?.years || []} value={year} onChange={setYear} />
       </PageHeader>
       <AsyncContent state={stats}>
